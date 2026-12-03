@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d1c">
+<title>Feitiços do Caos</title>
+<style>
+:root{color-scheme:dark;--bg:#100d1c;--panel:#1b1730;--purple:#a78bfa;--pink:#fb7185;--text:#f7f3ff;--muted:#b9b0cc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at top,#35205b 0%,var(--bg) 58%);display:flex;justify-content:center}
+main{width:min(100%,560px);padding:30px 0 42px}
+header{text-align:center;margin:10px 0 24px}
+.logo{font-size:52px;filter:drop-shadow(0 0 18px #a78bfa)}
+h1{font-size:clamp(30px,8vw,42px);margin:5px 0;background:linear-gradient(90deg,#c4b5fd,#f9a8d4);background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0;font-size:15px}
+.panel{background:#1b1730eF;border:1px solid #ffffff1c;border-radius:24px;padding:20px;margin:15px 0;box-shadow:0 12px 35px #0004}
+.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14px;margin-bottom:15px}
+.dot{width:9px;height:9px;border-radius:50%;background:#71717a}
+.dot.live{background:#fb7185;box-shadow:0 0 12px #fb7185}
+button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#listen{width:100%;min-height:64px;border-radius:18px;background:linear-gradient(110deg,#8b5cf6,#db5bba);color:white;font-weight:800;font-size:19px;box-shadow:0 8px 24px #8b5cf644}
+#listen:active{transform:scale(.985)}
+#listen.listening{background:linear-gradient(110deg,#e34d76,#a855f7)}
+.hint{text-align:center;color:var(--muted);font-size:13px;line-height:1.5;margin:13px 3px 0}
+.result-label{font-size:12px;letter-spacing:1.5px;color:#c4b5fd;font-weight:800}
+#heard{font-size:17px;color:var(--muted);min-height:25px;margin:8px 0}
+#answer{font-size:23px;font-weight:750;line-height:1.35;min-height:62px;margin:10px 0 4px;overflow-wrap:anywhere}
+.row{display:flex;gap:9px;margin-top:14px}
+.row button{flex:1;background:#30274a;color:white;padding:13px 10px;border-radius:13px;font-weight:650}
+input{width:100%;margin-top:12px;border:1px solid #ffffff25;border-radius:13px;padding:14px;background:#100d1c;color:white;font:inherit;font-size:16px}
+#manual{background:#7c3aed}
+h2{font-size:19px;margin:0 0 13px}
+.magic-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.magic{background:#29223f;border-radius:13px;padding:11px 12px}
+.magic b{color:#d8b4fe;display:block;margin-bottom:3px}
+.magic span{font-size:13px;color:var(--muted);line-height:1.35}
+footer{text-align:center;color:#8f86a5;font-size:12px;line-height:1.5;padding:10px}
+@media(max-width:360px){.magic-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo">🪄</div>
+ <h1>FEITIÇOS DO CAOS</h1>
+ <p class="sub">Diz a palavra. O caos responde.</p>
+</header>
+
+<section class="panel">
+ <div class="status"><span class="dot" id="dot"></span><span id="status">Microfone desligado</span></div>
+ <button id="listen">🎤 ATIVAR MICROFONE</button>
+ <p class="hint">Diz uma palavra mágica e, se quiseres, acrescenta um nome ou uma frase. Ex.: “beta Luís”.</p>
+ <input id="manualText" type="text" placeholder="Ou escreve aqui: beta Luís" autocomplete="off">
+ <div class="row"><button id="manual">✨ Lançar feitiço</button><button id="stop">🔇 Parar voz</button></div>
+</section>
+
+<section class="panel" aria-live="polite">
+ <div class="result-label">ÚLTIMA FRASE DETETADA</div>
+ <div id="heard">Ainda não disseste nada...</div>
+ <div class="result-label">RESPOSTA DO ORÁCULO</div>
+ <div id="answer">O caos está à tua espera. 😈</div>
+</section>
+
+<section class="panel">
+ <h2>📜 Livro de palavras mágicas</h2>
+ <div class="magic-list">
+  <div class="magic"><b>EX</b><span>Uma piada dramática sobre a ex.</span></div>
+  <div class="magic"><b>BETA</b><span>Chama beta à pessoa mencionada.</span></div>
+  <div class="magic"><b>SIGMA</b><span>Ativa uma entrada lendária.</span></div>
+  <div class="magic"><b>PROBLEMA</b><span>Declara que a pessoa é um problema.</span></div>
+  <div class="magic"><b>GIGACHAD</b><span>Transforma a pessoa numa lenda.</span></div>
+  <div class="magic"><b>SUS</b><span>Alerta máximo de suspeição.</span></div>
+  <div class="magic"><b>MIAU</b><span>Ativa o modo gato.</span></div>
+  <div class="magic"><b>BOMBA</b><span>Faz um anúncio superdramático.</span></div>
+  <div class="magic"><b>RIZZ</b><span>Ativa o modo charme.</span></div>
+  <div class="magic"><b>NPC</b><span>Coloca a pessoa em modo NPC.</span></div>
+  <div class="magic"><b>ROAST</b><span>Lança uma piada leve sobre a pessoa.</span></div>
+  <div class="magic"><b>LENDA</b><span>Faz um elogio épico.</span></div>
+ </div>
+</section>
+<footer>O reconhecimento de voz depende do navegador. Se o microfone não funcionar no Safari, usa a caixa de texto ou o ditado do teclado do iPhone. Para voz automática, permite o áudio no dispositivo.</footer>
+</main>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const listenBtn=$("listen"), status=$("status"), dot=$("dot");
+ const heard=$("heard"), answer=$("answer"), manualText=$("manualText");
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let recognition=null, listening=false;
+
+ function speak(text){
+   if(!("speechSynthesis" in window)){answer.textContent=text+" (A voz não é suportada neste navegador.)";return}
+   window.speechSynthesis.cancel();
+   answer.textContent=text;
+   const utterance=new SpeechSynthesisUtterance(text);
+   utterance.lang="pt-PT"; utterance.rate=1.02; utterance.pitch=1.05;
+   const voices=window.speechSynthesis.getVoices();
+   const pt=voices.find(v=>v.lang.toLowerCase().startsWith("pt-pt"))||voices.find(v=>v.lang.toLowerCase().startsWith("pt"));
+   if(pt) utterance.voice=pt;
+   window.speechSynthesis.speak(utterance);
+ }
+
+ function runSpell(raw){
+   const text=raw.trim();
+   if(!text)return;
+   heard.textContent=text;
+   const lower=text.toLocaleLowerCase("pt-PT").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+   const words=lower.split(/[\s,!.?;:]+/).filter(Boolean);
+   const name=text.replace(/^(ol[aá]\s+)?(ei\s+)?(por favor\s+)?/i,"").split(/\s+/).slice(1).join(" ").replace(/[,.!?;:]+$/,"").trim();
+   const who=name||"Essa pessoa";
+   let reply="";
+   if(words.includes("beta")) reply=`KAKAKAKA! ${who} é um beta!`;
+   else if(words.includes("problema")) reply=`Atenção! ${who} é um problema ambulante!`;
+   else if(words.includes("ex")) reply="KAKAKAKA! A tua ex terminou contigo e o drama ainda nem começou!";
+   else if(words.includes("sigma")) reply=`${who} entrou na sala. Não fala, não explica... apenas domina. Modo SIGMA ativado.`;
+   else if(words.includes("gigachad")) reply=`Respeitem! ${who} é um GIGACHAD lendário!`;
+   else if(words.includes("sus")) reply=`ALARME! ${who} está a agir de forma extremamente SUSPEITA!`;
+   else if(words.includes("miau")) reply="MIAAAAAU! Modo gato ativado. Dá-me atum e ninguém se magoa.`;
+   else if(words.includes("bomba")) reply="ATENÇÃO, ATENÇÃO! Temos uma bomba de caos prestes a explodir! PUM!";
+   else if(words.includes("rizz")) reply=`Atenção ao charme de ${who}! O nível de RIZZ ultrapassou todos os limites!`;
+   else if(words.includes("npc")) reply=`${who} está em modo NPC. “Olá, viajante. O tempo está bom hoje.”`;
+   else if(words.includes("roast")) reply=`${who}, és tão lento que até o Wi-Fi te pede para acelerar.`;
+   else if(words.includes("lenda")) reply=`Respeito! ${who} é uma verdadeira lenda. Uma salva de palmas!`;
+   else reply="Não reconheci essa palavra mágica. Experimenta beta, ex, sigma ou outra do livro!";
+   speak(reply);
+ }
+
+ if(SpeechRecognition){
+   recognition=new SpeechRecognition();
+   recognition.lang="pt-PT";
+   recognition.continuous=false;
+   recognition.interimResults=false;
+   recognition.onstart=()=>{listening=true;listenBtn.classList.add("listening");listenBtn.textContent="🔴 A OUVIR...";status.textContent="Estou a ouvir. Diz uma palavra mágica!";dot.classList.add("live")};
+   recognition.onresult=e=>{const transcript=e.results[0][0].transcript;runSpell(transcript)};
+   recognition.onerror=e=>{status.textContent=e.error==="not-allowed"?"Permite o acesso ao microfone nas definições do navegador.":"Não consegui ouvir. Tenta novamente ou escreve a frase.";};
+   recognition.onend=()=>{listening=false;listenBtn.classList.remove("listening");listenBtn.textContent="🎤 ATIVAR MICROFONE";dot.classList.remove("live");if(status.textContent.includes("Estou a ouvir"))status.textContent="Microfone desligado"};
+   listenBtn.addEventListener("click",()=>{try{if(listening)recognition.stop();else recognition.start()}catch(e){status.textContent="Não foi possível iniciar. Tenta novamente."}});
+ }else{
+   listenBtn.addEventListener("click",()=>{status.textContent="Este navegador não disponibiliza reconhecimento de voz. Usa o ditado do teclado ou escreve a frase abaixo.";manualText.focus()});
+ }
+ $("manual").addEventListener("click",()=>{runSpell(manualText.value);manualText.value=""});
+ manualText.addEventListener("keydown",e=>{if(e.key==="Enter"){$("manual").click()}});
+ $("stop").addEventListener("click",()=>{if(window.speechSynthesis)window.speechSynthesis.cancel();if(recognition&&listening)recognition.stop();status.textContent="Voz parada."});
+})();
+</script>
+</body>
+</html>
